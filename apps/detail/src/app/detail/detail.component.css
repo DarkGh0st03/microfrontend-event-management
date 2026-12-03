@@ -1,0 +1,163 @@
+.image-container {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.5);
+  background-blend-mode: lighten;
+  background-position: top;
+  background-repeat: repeat;
+}
+
+.image-container img {
+  width: 50%;
+  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: brightness(0.7);
+}
+
+.content-wrapper {
+  max-width: 70%;
+  margin: 20px auto;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 60px;
+  padding-top: 5px;
+  background-color: #fff;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  text-align: center;
+}
+
+.title h2 {
+  font-size: 28px;
+  color: #2b2b2b;  
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.subtitle h2 {
+  font-size: 22px;
+  color: #666;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.info-container {
+  margin-top: 20px;
+  height: 300px;
+  display: flex;
+  background-color: #f9f9f9;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+  margin-bottom: 20px;
+  margin-left: -20px;
+  margin-right: -20px;
+}
+
+
+.info {
+  width: 40%;
+  padding: 10px;
+  padding-right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; 
+}
+
+
+.info p {
+  font-size: 16px;
+  color: #444;
+  margin: 0;
+}
+
+.info p strong {
+  color: #d43f62;
+  font-size: 18px;
+}
+
+.event-map {
+  width: 60%;
+  height: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.event-map > iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.price-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 50px;
+}
+
+.price {
+  background-color: #333; 
+  color: #fff;
+  padding: 10px 15px;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.price:hover {
+  background-color: #d43f62; 
+  transform: scale(1.1);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.text p {
+  overflow-wrap: break-word;
+  white-space: normal;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  color: #444;  
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: 500;
+  color: #2b2b2b;
+  margin-top: 20px;
+}
+
+
+.text strong {
+  color: #d43f62; 
+}
+
+a {
+  transition: color 0.3s ease;
+}
+
+
+a:hover {
+  text-decoration: underline;
+  color: #007bff; 
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  text-align: justify; 
+}

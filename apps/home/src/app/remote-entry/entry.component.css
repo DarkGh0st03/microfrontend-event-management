@@ -1,0 +1,56 @@
+.container {
+  background-color: #f1f1f1;
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  height: 400px; /* Regola l'altezza come preferisci */
+  filter: brightness(0.8);
+}
+
+.image-container img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content-wrapper {
+  max-width: 80%;
+  margin: 20px auto;
+  margin-top: -20px;
+  padding: 35px;
+  background-color: #fff;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 0;
+}
+
+.content-wrapper h1 {
+  text-align: center;
+  font-size: 31px;
+  color: black;
+}
+
+.content {
+  margin-left: 65px;
+  margin-right: 65px;
+  margin-top: 0px;
+}
+
+app-navigation {
+  display: block;
+  margin-top: 30px;
+  margin-bottom: 40px;
+}
+
+app-events {
+  display: block;
+}
+
+mat-paginator{
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;   
+}

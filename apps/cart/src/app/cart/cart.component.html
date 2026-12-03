@@ -1,0 +1,76 @@
+<!-- Lista degli eventi nel carrello -->
+<mat-card
+  *ngFor="let event of cartEvents$ | async"
+  class="example-card"
+  appearance="outlined"
+>
+  <div class="card-columns">
+    <div class="left-column">
+      <img mat-card-image src="{{ event.eventImageUrl }}" />
+    </div>
+    <div class="right-column">
+      <mat-card-header>
+        <mat-card-title>{{ event.name }}</mat-card-title>
+        <mat-card-subtitle>{{ event.artist }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="event-date-time">
+          <mat-icon fontIcon="calendar_month" class="calendar-icon"></mat-icon>
+          <div class="date-time">
+            <div>{{ event.dateTime | date : 'dd/MM/yyyy' }}</div>
+            <div>{{ event.dateTime | date : 'HH:mm' }}</div>
+          </div>
+        </div>
+        <div class="event-date-time">
+          <mat-icon fontIcon="place" class="calendar-icon"></mat-icon>
+          <div class="date-time">{{ event.location }}</div>
+        </div>
+        <div class="description">
+          {{ event.description }}
+        </div>
+        <div class="price-container">
+          <div class="price">{{ event.price }} €</div>
+          <mat-card-actions>
+            <button mat-button color="warn" (click)="removeFromCart(event)">
+              Rimuovi
+            </button>
+          </mat-card-actions>
+        </div>
+      </mat-card-content>
+    </div>
+  </div>
+</mat-card>
+
+<ng-container *ngIf="cartEvents$ | async as events">
+  <div
+    *ngIf="events !== null && events !== undefined && events.length > 0"
+    class="cart-summary"
+  >
+    <button mat-raised-button color="primary" (click)="clearCart()">
+      Svuota carrello
+    </button>
+    <div class="total">
+      <span>Totale: </span>
+      <span class="total-amount">{{ getTotal() }} €</span>
+    </div>
+    <button mat-raised-button color="primary" (click)="openDialog()">
+      Conferma prenotazione
+    </button>
+  </div>
+
+  <!-- Se il carrello è vuoto -->
+  <div class="empty-cart" *ngIf="events?.length === 0">
+    <p>Il carrello è vuoto.</p>
+  </div>
+</ng-container>
+
+<!-- Dialog di conferma prenotazione -->
+<ng-template #confirmationDialog>
+  <h2 mat-dialog-title>Conferma prenotazione</h2>
+  <mat-dialog-content>
+    <p>Prenotazione effettuata con successo!</p>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-button color="primary" (click)="confirmBooking()">Ok</button>
+  </mat-dialog-actions>
+</ng-template>

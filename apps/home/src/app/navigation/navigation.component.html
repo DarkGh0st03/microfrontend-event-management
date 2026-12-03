@@ -1,0 +1,55 @@
+<div class="form-container">
+  <mat-form-field appearance="fill">
+    <mat-label>Enter a date range</mat-label>
+    <mat-date-range-input [rangePicker]="picker">
+      <input
+        #startDate
+        matStartDate
+        placeholder="Start date"
+        (dateChange)="onStartDateChange($event)"
+        readonly
+      />
+      <input
+        #endDate
+        matEndDate
+        placeholder="End date"
+        (dateChange)="onEndDateChange($event)"
+        readonly
+      />
+    </mat-date-range-input>
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-date-range-picker #picker></mat-date-range-picker>
+  </mat-form-field>
+
+  <mat-form-field class="example-full-width" appearance="outline">
+    <input
+      matInput
+      type="text"
+      placeholder="Cerca eventi..."
+      (input)="onSearchEvent($event)"
+    />
+  </mat-form-field>
+
+  <mat-form-field class="example-full-width" appearance="outline">
+    <input
+      matInput
+      type="text"
+      placeholder="Cerca artista..."
+      (input)="onSearchArtist($event)"
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Genere</mat-label>
+    <mat-select
+      [(value)]="selectedGenre"
+      (selectionChange)="onGenreChange($event.value)"
+      disableRipple
+    >
+      <mat-option [value]="''">Tutti</mat-option>
+      <mat-option *ngFor="let genre of genres" [value]="genre">
+        {{ genre }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>

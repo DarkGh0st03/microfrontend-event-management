@@ -1,0 +1,73 @@
+<div class="container">
+    <div class="column-2">
+        <h1>REGISTRATI</h1>
+
+        <form [formGroup]="signupform" (ngSubmit)="onSubmitSignUp()">    
+
+            <div class="control-container">
+                <h2>NOME</h2>
+                <mat-form-field>
+                    <mat-label>Nome</mat-label>
+                    <input matInput formControlName="nome">
+                </mat-form-field>
+            </div>
+
+            <div class="control-container">
+                <h2>COGNOME</h2>
+                <mat-form-field>
+                    <mat-label>Cognome</mat-label>
+                    <input matInput formControlName="cognome">
+                </mat-form-field>
+            </div>
+
+            <div class="control-container">
+                <h2>CELLULARE</h2>
+                <mat-form-field>
+                    <mat-label>Cellulare</mat-label>
+                    <input matInput formControlName="cellulare">
+                </mat-form-field>
+            </div>
+
+            <div class="control-container">
+                <h2>EMAIL</h2>
+                <mat-form-field>
+                    <mat-label>Inserisci la tua email</mat-label>
+                        <input
+                            matInput
+                            placeholder="pat@example.com"
+                            formControlName="email"
+                            (blur)="updateErrorMessage()"
+                            required
+                        />
+                    <mat-error *ngIf="signupform.get('email')?.invalid">{{errorMessage()}}</mat-error>
+                </mat-form-field> 
+            </div>
+
+            <div class="control-container">
+                <h2>PASSWORD</h2>
+                <mat-form-field>
+                    <mat-label>Inserisci la tua password</mat-label>
+                    <input matInput [type]="hide() ? 'password' : 'text'" formControlName="password"/>
+                    <button
+                      mat-icon-button
+                      matSuffix
+                      (click)="clickEvent($event)"
+                      [attr.aria-label]="'Hide password'"
+                      [attr.aria-pressed]="hide()"
+                    >
+                      <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+                    </button>
+                  </mat-form-field>
+            </div>
+
+            <div class="control-container">
+                <button mat-flat-button [disabled]="!signupform.valid"><h2>SIGNUP</h2></button>
+            </div>
+
+            <div class="control-container">
+                <a (click)="cambiaPagina('login')"><p>Sei già registrato? Accedi</p></a>
+            </div>
+
+        </form>
+    </div>
+</div>

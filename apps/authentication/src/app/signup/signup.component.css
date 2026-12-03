@@ -1,0 +1,58 @@
+.container {
+  display: flex;
+  justify-content: center; 
+  align-items: center; 
+  background-color: #f1f1f1;
+  background-image: url('https://images.unsplash.com/photo-1689783101582-98feb9393a57?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  background-position: right;
+  padding-top: 50px;
+  padding-bottom: 350px;
+  opacity: 0.9;
+}
+
+.column-2 {
+  background-color: rgba(241, 241, 241, 0.2);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  width: 30%;
+  flex-wrap: wrap;
+  align-items: center;
+  border-radius: 15px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3); 
+}
+
+.column-2 > h1 {
+  margin-bottom: 0;
+  font-size: 30px;
+}
+
+.control-container {
+  margin: 0;
+  width: 400px;
+}
+
+.control-container > h2 {
+  text-align: start;
+  color: black;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.control-container > mat-form-field {
+  width: 100%;
+}
+
+.control-container >button {
+  margin-top: 10px;
+}
+
+a {
+  cursor: pointer;
+}
+
+a > p {
+  margin-top: 30px;
+  font-weight: bold;
+  font-size: 18px;
+}

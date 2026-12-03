@@ -1,0 +1,49 @@
+<div class="container">
+    <div class="column-2">
+        <h1>ACCEDI</h1>
+
+        <form [formGroup]="loginform" (ngSubmit)="onSubmitLogin()" (keydown.enter)="onEnterKey($event)">    
+
+            <div class="control-container">
+                <h2>EMAIL</h2>
+                <mat-form-field >
+                    <mat-label >Inserisci la tua email</mat-label>
+                    <input
+                        matInput
+                        formControlName="email"
+                        placeholder="example@example.com"
+                        (blur)="updErrorMessage()"
+                        required
+                    />
+                    <mat-error *ngIf="loginform.get('email')?.invalid">{{errMessage()}}</mat-error>
+                </mat-form-field>
+            </div>
+
+            <div class="control-container">
+                <h2>PASSWORD</h2>
+                <mat-form-field>
+                <mat-label>Inserisci la tua password</mat-label>
+                <input matInput [type]="hideIt() ? 'password' : 'text'" formControlName="password"/>
+                <button
+                    mat-icon-button
+                    matSuffix
+                    (click)="clickEvento($event)"
+                    [attr.aria-label]="'Hide password'"
+                    [attr.aria-pressed]="hideIt()"
+                >
+                    <mat-icon>{{hideIt() ? 'visibility_off' : 'visibility'}}</mat-icon>
+                </button>
+                </mat-form-field>
+            </div>
+
+            <div class="control-container">
+                <button mat-flat-button [disabled]="!loginform.valid"><h2>LOGIN</h2></button>
+            </div>
+
+            <div class="control-container">
+                <a (click)="cambiaPagina('signup')"><p>Non sei registrato? Registrati</p></a>
+            </div>
+
+        </form>
+    </div>
+</div>

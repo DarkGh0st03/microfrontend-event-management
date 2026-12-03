@@ -1,0 +1,41 @@
+<mat-card
+  *ngFor="let event of filteredEvents"
+  class="example-card"
+  appearance="outlined"
+>
+  <div class="card-columns">
+    <div class="left-column">
+      <img mat-card-image src="{{ event.eventImageUrl }}" />
+    </div>
+
+    <div class="right-column">
+      <mat-card-header>
+        <mat-card-title> {{ event.name }}</mat-card-title>
+        <mat-card-subtitle>{{ event.artist }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="event-date-time">
+          <mat-icon fontIcon="calendar_month" class="calendar-icon"></mat-icon>
+          <div class="date-time">
+            <div>{{ event.dateTime | date : 'dd/MM/yyyy' }}</div>
+            <div>{{ event.dateTime | date : 'HH:mm' }}</div>
+          </div>
+        </div>
+        <div class="event-date-time">
+          <mat-icon fontIcon="place" class="calendar-icon"></mat-icon>
+          <div class="date-time">{{ event.location }}</div>
+        </div>
+        <div class="description">
+          {{ event.description }}
+        </div>
+        <div class="price-container">
+          <div class="price">{{ event.price }} €</div>
+          <mat-card-actions>
+            <button mat-button *ngIf="isLogged()"  (click)="addToCart(event)">Aggiungi</button>
+            <button mat-button (click)="onClickDetails(event)">Dettagli</button>
+          </mat-card-actions>
+        </div>
+      </mat-card-content>
+    </div>
+  </div>
+</mat-card>

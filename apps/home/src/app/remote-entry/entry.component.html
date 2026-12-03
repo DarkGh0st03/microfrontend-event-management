@@ -1,0 +1,19 @@
+<div class="container">
+  <div class="image-container">
+    <img
+      src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      alt="Sfondo"
+    />
+  </div>
+
+  <div class="content-wrapper">
+    <h1>Eventi</h1>
+    <div class="content">
+      
+      <app-navigation></app-navigation>
+      <app-events></app-events>
+    </div>
+    <mat-paginator [length]="20" [pageSizeOptions]="[5, 10, 15]" aria-label="Select page">
+    </mat-paginator>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+.form-container {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center; 
+}
+
+mat-form-field {
+  width: 250px;
+}
+
+.example-full-width { 
+}
+

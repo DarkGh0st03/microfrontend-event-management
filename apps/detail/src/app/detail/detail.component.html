@@ -1,0 +1,187 @@
+<div *ngIf="event" class="content">
+  <div
+    class="image-container"
+    [ngStyle]="{
+      'background-image': 'url(' + event.eventImageUrl + ')'
+    }"
+  >
+    <img mat-card-image [src]="event.eventImageUrl" alt="{{ event.name }}" />
+  </div>
+
+  <div class="content-wrapper">
+    <div class="title">
+      <h2>
+        {{ event.name }}
+      </h2>
+    </div>
+    <div class="subtitle">
+      <h2>
+        {{ event.artist }}
+      </h2>
+    </div>
+
+    <div class="text">
+      <p>
+        {{ event.longDescription }}
+      </p>
+    </div>
+
+    <h3>Informazioni sull'evento</h3>
+    <div class="info-container">
+      <div class="info">
+        <p>
+          <strong>📅Data e Ora:</strong> <br />
+
+          {{ event.dateTime | date : 'dd MMMM yyyy' }} alle
+          {{ event.dateTime | date : 'HH:mm' }}
+        </p>
+
+        <p>
+          <strong>🚪Entrata 1:</strong> <br />
+          Accesso per tutti
+        </p>
+
+        <p>
+          <strong>🚪Entrata 2:</strong> <br />
+          Accesso per disabili e famiglie
+        </p>
+
+        <p>
+          🅿️<strong>Parcheggio:</strong> <br />
+          Parcheggio gratuito disponibile a 500m dal luogo dell'evento
+        </p>
+      </div>
+
+      <div class="event-map">
+        <iframe
+          [src]="iframeUrl"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="text">
+      <p>
+        Si consiglia vivamente a tutti i partecipanti di presentarsi con largo
+        anticipo per evitare code e garantire un accesso fluido all'evento. Le
+        entrate apriranno due ore prima dell'inizio ufficiale, permettendo così
+        di gestire al meglio i flussi di ingresso e offrire un'esperienza
+        piacevole a tutti i partecipanti. Si ricorda che il pagamento per
+        l'evento sarà effettuato direttamente all'entrata, al momento
+        dell'accesso.
+      </p>
+      <p>
+        Per motivi organizzativi e di sicurezza, si richiede di esibire il
+        codice di prenotazione assegnato all'ingresso, insieme a un documento di
+        riconoscimento valido. È importante ricordare che l'accesso sarà
+        consentito solo agli utenti che hanno effettuato correttamente la
+        prenotazione, e sarà possibile accedere all'area esclusivamente tramite
+        gli ingressi designati.
+      </p>
+      <p>
+        All'interno dell'area dell'evento, saranno presenti appositi punti
+        informativi dove i partecipanti potranno ricevere assistenza e
+        chiarimenti su qualsiasi aspetto logistico o organizzativo. Si
+        raccomanda di seguire le indicazioni del personale e rispettare gli
+        orari di accesso per facilitare il corretto svolgimento dell'evento.
+      </p>
+      <p>
+        Ricordiamo inoltre che, per motivi di sicurezza, non è consentito
+        introdurre all'interno dell'evento oggetti non autorizzati. In assenza
+        di linee guida specifiche da parte del sito, ci si affida alle normative
+        nazionali vigenti in materia di sicurezza per gli eventi pubblici, che
+        possono essere consultate sui canali ufficiali.
+      </p>
+      <p>
+        Vi ringraziamo per la collaborazione e vi invitiamo a godervi l'evento,
+        certi che la vostra partecipazione puntuale contribuirà al successo
+        dell'iniziativa.
+      </p>
+    </div>
+
+    <div class="text">
+      <h3>Organizzazione</h3>
+      <p>
+        Questo evento è stato meticolosamente organizzato dall'associazione
+        <strong>Events</strong>, una realtà consolidata nel panorama delle
+        manifestazioni culturali in Italia. L'organizzazione ha curato ogni
+        aspetto dell'evento, dalla logistica alla selezione degli artisti, con
+        l'obiettivo di offrire un'esperienza unica e memorabile a tutti i
+        partecipanti. Grazie alla collaborazione con il Comune e alle numerose
+        partnership con aziende locali e nazionali, l'associazione garantisce
+        un'alta qualità in termini di sicurezza, intrattenimento e comfort per
+        tutti i visitatori.
+      </p>
+      <p>
+        Il team di Events vanta una lunga esperienza nella gestione di eventi su
+        larga scala, con una particolare attenzione alla sostenibilità e
+        all'inclusività. In questo evento sono stati previsti spazi dedicati per
+        le persone con disabilità, servizi di assistenza e un'area family
+        friendly per garantire il massimo comfort a tutti gli spettatori. Gli
+        organizzatori hanno inoltre sviluppato un sistema di ticketing digitale
+        innovativo che semplifica l'ingresso e riduce le attese.
+      </p>
+      <p>
+        Per garantire la miglior riuscita dell'evento, sono stati coinvolti
+        professionisti esperti in ogni fase, dalla gestione degli artisti al
+        coordinamento del pubblico, offrendo così uno spettacolo curato nei
+        minimi dettagli. La sicurezza è garantita grazie alla collaborazione con
+        le forze dell'ordine locali e un team di steward altamente qualificati
+        che saranno presenti in ogni area dell'evento.
+      </p>
+      <p>
+        Ringraziamo inoltre i nostri partner e sponsor che hanno contribuito al
+        successo di questa manifestazione, e che hanno reso possibile
+        l'allestimento di un evento di tale portata, accessibile a tutti e in
+        totale sicurezza.
+      </p>
+    </div>
+
+    <div class="text">
+      <h3>Informazioni generali</h3>
+      <p>
+        Si ricorda che per questo evento è possibile prenotare un solo
+        biglietto per ciascun account, e il biglietto sarà intestato all'account
+        che effettua la prenotazione. Non è consentito prenotare più eventi
+        utilizzando lo stesso account.
+      </p>
+      <p>
+        La prenotazione per questo evento garantisce esclusivamente la riserva
+        del posto, senza alcun addebito economico. Tuttavia, è di fondamentale
+        importanza che coloro che effettuano una prenotazione si impegnino a
+        partecipare all'evento. Il mancato presentarsi senza preavviso potrebbe
+        limitare la disponibilità per altri interessati, pertanto si richiede
+        cortesemente di comunicare eventuali cambiamenti di programma con
+        anticipo, utilizzando i contatti in basso forniti.
+      </p>
+      <p>
+        Ai fini della prenotazione, saranno raccolti e trattati i dati personali
+        degli utenti registrati, esclusivamente per finalità legate alla
+        gestione dell'evento. I dati raccolti includono nome, cognome, indirizzo
+        email e, se necessario, ulteriori informazioni utili a garantire la
+        buona riuscita dell'evento. Al termine della registrazione, a ciascun
+        utente verrà assegnato un codice univoco di prenotazione, che sarà
+        associato al proprio account.
+      </p>
+      <p>
+        Il trattamento dei dati personali avviene nel pieno rispetto delle
+        normative vigenti in materia di protezione dei dati personali
+        (Regolamento UE 2016/679 - GDPR). I dati non saranno condivisi con terze
+        parti senza il consenso esplicito dell'utente e saranno utilizzati
+        esclusivamente per le finalità organizzative e di comunicazione relative
+        all'evento.
+      </p>
+    </div>
+
+    <p>
+      Per ulteriori info contattare:
+      <a [href]="'mailto:' + email">{{ email }}</a>
+    </p>
+
+    <div class="price-container">
+      <div class="price">{{ event.price }} €</div>
+    </div>
+  </div>
+</div>
