@@ -22,4 +22,13 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci --legacy-peer-deps
+      # The original Windows lockfile omits these optional Linux binaries.
+      # Install the exact versions required by the locked parent packages.
+      - name: Restore Linux native dependencies
+        run: >-
+          npm install --no-save --legacy-peer-deps --ignore-scripts --no-audit --no-fund
+          @rollup/rollup-linux-x64-gnu@4.20.0
+          @swc/core-linux-x64-gnu@1.5.29
+          @lmdb/lmdb-linux-x64@3.0.13
+          @msgpackr-extract/msgpackr-extract-linux-x64@3.0.3
       - run: npx nx run-many -t build --projects=host,home,detail,authentication,cart,aboutus --configuration=development --parallel=2 --skip-nx-cache
